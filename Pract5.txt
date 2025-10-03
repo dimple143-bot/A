@@ -1,0 +1,47 @@
+Objective:
+To implement user authentication and authorization in an ASP.NET application.
+Steps:
+1. Open Visual Studio 2019 → Create a new project → Select ASP.NET Web Application (.NET
+Framework).
+2. Choose MVC template and check the option Authentication → Individual User Accounts.
+3. Visual Studio scaffolds the default login and register pages.
+4. Run the application → Register a new user. The details are stored in the local database
+(AspNetUsers table).
+5. Add a new Controller DashboardController with an Index view.
+6. In DashboardController, apply [Authorize] attribute:
+[Authorize]
+public class DashboardController : Controller {
+ public ActionResult Index() {
+ ViewBag.Message = "Welcome " + User.Identity.Name;
+ return View();
+ }
+}
+Views/Dashboard/Index.cshtml
+@{
+ ViewBag.Title = "Dashboard";
+}
+<h2>@ViewBag.Message</h2>
+<p>This is a protected page.</p>
+open Views/Shared/_Layout.cshtml and add inside the <ul class="nav navbar-nav">:
+<li>@Html.ActionLink("Dashboard", "Index", "Dashboard")</li>
+7. Change logout redirect to Dashboard or Login
+Open AccountController.cs → LogOff() action.
+By default, it looks like this:
+[HttpPost]
+[ValidateAntiForgeryToken]
+public ActionResult LogOff()
+{
+ AuthenticationManager.SignOut(DefaultAuthenticationTypes.ApplicationCookie);
+ return RedirectToAction("Index", "Home");
+}
+Change it to redirect to Login directly:
+[HttpPost]
+[ValidateAntiForgeryToken]
+public ActionResult LogOff()
+{
+ AuthenticationManager.SignOut(DefaultAuthenticationTypes.ApplicationCookie);
+ return RedirectToAction("Login", "Account");
+}
+7. Run the project:
+If logged in → Dashboard page opens.
+If not logged in → Redirected to Login.

@@ -1,0 +1,61 @@
+Practical 10: Creating Applications using Razor Views and Helpers
+Objective:
+To create an ASP.NET MVC application using Razor views and HTML Helpers.
+Steps:
+1. Open Visual Studio 2019 → Create a new project → Select ASP.NET Web Application (.NET
+Framework) → MVC template.
+2. Create a model class Student.cs:
+public class Student {
+ public int Id { get; set; }
+ public string Name { get; set; }
+ public string Course { get; set; }
+ public string Email { get; set; }
+}
+3. Add a StudentController.cs:
+public class StudentController : Controller {
+ static List<Student> students = new List<Student>();
+ public ActionResult Index() {
+ return View(students);
+ }
+ public ActionResult Create() {
+ return View();
+ }
+ [HttpPost]
+ public ActionResult Create(Student s) {
+ students.Add(s);
+ return RedirectToAction("Index");
+ }
+}
+4. Add Razor Views:
+Create.cshtml (Form using HTML Helpers):
+@model YourNamespace.Models.Student
+@using (Html.BeginForm()) {
+ <div>
+ @Html.LabelFor(m => m.Name)
+ @Html.TextBoxFor(m => m.Name)
+ </div>
+ <div>
+ @Html.LabelFor(m => m.Course)
+ @Html.TextBoxFor(m => m.Course)
+ </div>
+ <div>
+ @Html.LabelFor(m => m.Email)
+ @Html.TextBoxFor(m => m.Email)
+ </div>
+ <input type="submit" value="Save" />
+}
+Index.cshtml (Table of students):
+@model IEnumerable<yournamespace.Models.Student>
+<table>
+ <tr><th>Name</th><th>Course</th><th>Email</th></tr>
+ @foreach (var s in Model)
+ {
+ <tr>
+ <td>@s.Name</td>
+ <td>@s.Course</td>
+ <td>@s.Email</td>
+ </tr>
+ }
+</table>
+<p>@Html.ActionLink("Add Student", "Create")</p>
+5. Run → Add students via form → Displayed in table.

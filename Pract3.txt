@@ -1,0 +1,86 @@
+Q.1: How to Connect and Use Local Database in Visual Studio 2025
+Dbo.Table
+CREATE TABLE [dbo].[Customers]
+(
+ [Id] INT NOT NULL PRIMARY KEY,
+ [FullName] NVARCHAR(100) NULL,
+ [Email] VARCHAR(150) NULL,
+ [Address] NVARCHAR(500) NULL,
+ [Phone] VARCHAR(25) NULL,
+ [Gender] BIT NULL
+)
+Connection String : Data
+Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\Database.mdf;Integrated Security=True
+Form.cs
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+namespace LocalDB
+{
+ public partial class Form1 : Form
+ {
+ public Form1()
+ {
+ InitializeComponent();
+ }
+ private void CustomersBindingNavigatorSaveItem_Click(object sender, EventArgs e)
+ {
+ this.Validate();
+ this.customersBindingSource.EndEdit();
+ this.tableAdapterManager.UpdateAll(this.modelDataSet);
+ }
+ private void Form1_Load(object sender, EventArgs e)
+ {
+ // TODO: This line of code loads data into the 'modelDataSet.Customers' table. You can
+move, or remove it, as needed.
+ this.customersTableAdapter.Fill(this.modelDataSet.Customers);
+ }
+ private void GenderCheckBox_CheckedChanged(object sender, EventArgs e)
+ {
+ if (genderCheckBox.CheckState == CheckState.Checked)
+ genderCheckBox.Text = "Male";
+ else if (genderCheckBox.CheckState == CheckState.Unchecked)
+ genderCheckBox.Text = "Female";
+ else
+ genderCheckBox.Text = "??";
+ }
+ }
+}
+
+steps:-
+1.create new project>language:c#>search windows form and u get select window form app(.net framework)>name
+project localdb and create
+2.add a database:
+in solution explorer,right click on project>select add>new item>choose service based database(.mdf) under 
+add.
+3.open server explorer:
+right click on table>click add new table>a design window will open>define columns names (name,email,etc) and 
+data type>click update from the top menu.
+5.update database:
+click update database in the dialog box that opens>preview window will show changes>
+confirm and click updata database
+6.in the code or designer view,rename the table to customers>click update databases>refresh the solution 
+explorer.
+7.Add database to data sources:
+go to view>other windows>data sources>click add new datasource>select database dataset>choose your locAL
+.mdf file>update the connection string name to CN, THEN CLICK next>update the database dataset to modeldataset.
+select tables to include customers,tick the checkbox>click finish.
+8.open dataset designer:
+in solutionExplorer,double-click modeldataset.xsd>this opens the dataset design view>Right-click on the table 
+customers and choose configure.
+9.drag fields to form:
+drag fields like ID,fullName,Email,phone ,address,etc.. from data sources to the form for textbox,right-click
+and choose textbox as display>for gender ,change control type to checkbox>right click customer>datagridview>
+drag it.
+10.Adjust UI elements:
+Drag gender:checkbox to the proper place and replace it:with:??>click on event in properties>changed
+double-click it and code will open>write a code/logic for gender field.
+11.set AutoIncrement:
+go to modeldataset .xsd,click on ID field>change value of autoincrement:True,AutoIncrementStep:1 
+AutoIncrementseed:2>run the project and use the buttons like add.,save,delete to manipulate the database entiers.

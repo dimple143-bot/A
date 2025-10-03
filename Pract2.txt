@@ -1,0 +1,63 @@
+Q.1 How to create a NUnit Test Application
+MyMath.cs
+using System;
+using System.Collections.Generic;
+using System.Text;
+namespace ConsoleApp11
+{
+ public class MyMath
+ {
+ public int Add(int a,int b)
+ {
+ return a + b;
+ }
+ public int Sub(int a, int b)
+ {
+ return a - b;
+ }
+ public int Mul(int a, int b)
+ {
+ return a * b;
+ }
+ public int Div(int a, int b)
+ {
+ return a / b;
+ }
+ }
+}
+MyTestCase.cs
+using NUnit.Framework;
+using System;
+using System.Collections.Generic;
+using System.Text;
+namespace ConsoleApp11
+{
+ [TestFixture]
+ class MyTestCase
+ {
+ [TestCase]
+ public void Add()
+ {
+ MyMath math = new MyMath();
+ Assert.AreEqual(31, math.Add(20, 11));
+ }
+ [TestCase]
+ public void Sub()
+ {
+ MyMath math = new MyMath();
+ Assert.AreEqual(31, math.Add(20, 11));
+ }
+ }
+}
+
+steps:-
+1.Create new console application in visual studio 2019. [consoleapp (.net framework)]>click create.
+2.go to class>change the name Mymath>add
+3.install Nunit:
+go to solution explorer>consoleapp3(right-click)>manage nuget packages>go to brower tab>
+sreach for nunit and click install(3.4.1)>also install nunit3test adaptor and microsoft.net.test.sdk
+4.verify installation:
+go to solution explensions>manage extensions>online>visual studio marketplace>search for nunit and download
+nunit3 test adopter>restart visual studio if required
+6.create nunit test class>add code>save it and run it.
+click

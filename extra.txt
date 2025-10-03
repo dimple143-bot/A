@@ -1,0 +1,126 @@
+1. Factorial Program
+using System;
+
+class FactorialApplication
+{
+    static void Main()
+    {
+        Console.WriteLine("Welcome to the Factorial Application!");
+        Console.Write("Enter a number: ");
+        
+        if (int.TryParse(Console.ReadLine(), out int number))
+        {
+            long factorial = 1;
+            for (int i = 1; i <= number; i++)
+            {
+                factorial *= i;
+            }
+            Console.WriteLine($"Factorial of {number} is {factorial}");
+        }
+        else
+        {
+            Console.WriteLine("Invalid input. Please enter a valid number.");
+        }
+
+        Console.WriteLine("\nPress any key to exit.");
+        Console.ReadKey();
+    }
+}
+
+2. Fibonacci Series Program
+using System;
+
+class FibonacciApplication
+{
+    static void Main()
+    {
+        Console.WriteLine("Welcome to the Fibonacci Application!");
+        Console.Write("Enter the number of terms: ");
+
+        if (int.TryParse(Console.ReadLine(), out int terms) && terms > 0)
+        {
+            int first = 0, second = 1, next;
+
+            Console.WriteLine("Fibonacci Series:");
+            for (int i = 1; i <= terms; i++)
+            {
+                Console.Write(first + " ");
+                next = first + second;
+                first = second;
+                second = next;
+            }
+        }
+        else
+        {
+            Console.WriteLine("Invalid input. Please enter a positive number.");
+        }
+
+        Console.WriteLine("\n\nPress any key to exit.");
+        Console.ReadKey();
+    }
+}
+
+3. Prime Number Check
+using System;
+
+class PrimeCheckApplication
+{
+    static void Main()
+    {
+        Console.WriteLine("Welcome to the Prime Number Checker!");
+        Console.Write("Enter a number: ");
+
+        if (int.TryParse(Console.ReadLine(), out int number))
+        {
+            bool isPrime = true;
+
+            if (number <= 1)
+                isPrime = false;
+            else
+            {
+                for (int i = 2; i <= Math.Sqrt(number); i++)
+                {
+                    if (number % i == 0)
+                    {
+                        isPrime = false;
+                        break;
+                    }
+                }
+            }
+
+            if (isPrime)
+                Console.WriteLine($"{number} is a Prime number.");
+            else
+                Console.WriteLine($"{number} is NOT a Prime number.");
+        }
+        else
+        {
+            Console.WriteLine("Invalid input. Please enter a valid number.");
+        }
+
+        Console.WriteLine("\nPress any key to exit.");
+        Console.ReadKey();
+    }
+}
+
+4. Reverse a String
+using System;
+
+class ReverseStringApplication
+{
+    static void Main()
+    {
+        Console.WriteLine("Welcome to the Reverse String Application!");
+        Console.Write("Enter a string: ");
+        string input = Console.ReadLine();
+
+        char[] charArray = input.ToCharArray();
+        Array.Reverse(charArray);
+        string reversed = new string(charArray);
+
+        Console.WriteLine("Reversed string: " + reversed);
+
+        Console.WriteLine("\nPress any key to exit.");
+        Console.ReadKey();
+    }
+}

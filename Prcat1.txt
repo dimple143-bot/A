@@ -1,0 +1,86 @@
+Pract1.aspx.cs
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+namespace WebApplication4
+{
+ public partial class Pract1 : System.Web.UI.Page
+ {
+ protected void Page_Load(object sender, EventArgs e)
+ {
+ }
+ protected void Button1_Click(object sender, EventArgs e)
+ {
+ Response.Write("My name is " + txtname.Text + "</br>");
+ Response.Write("My Contact no. is " + txtcontact.Text + "</br>");
+ Response.Write("My Location is " + lstlocation.SelectedItem.Text + "</br>"); if (maleradiobutton.Checked == true)
+ {
+ Response.Write("My Gender is " + maleradiobutton.Text + "</br>");
+ }
+ if (femaleradiobutton.Checked == true)
+ {
+ Response.Write("My Gender is " + femaleradiobutton.Text + "</br>");
+ }
+ StringBuilder sbUserchoices = new System.Text.StringBuilder();
+ if (chkgraduate.Checked == true)
+ {
+ sbUserchoices.Append(chkgraduate.Text);
+ }
+ if (chkhsc.Checked == true)
+ {
+ sbUserchoices.Append(chkhsc.Text);
+ }
+ if (chkssc.Checked == true)
+ {
+ sbUserchoices.Append(chkssc.Text);
+ }
+ Response.Write("My Education details are " + sbUserchoices.ToString() +
+"</br>");
+ }
+ }
+}
+
+Q2. Write a simple Console applications and testing applications
+using System;
+class SimpleApplication
+{
+ static void Main()
+ {
+ // Creating a simple application
+ Console.WriteLine("Welcome to the Simple Application!");
+ Console.Write("Please enter your name: ");
+ string name = Console.ReadLine();
+ Console.WriteLine("Hello, " + name + "! This is a simple application.");
+ // Testing the application
+ Console.WriteLine("\nTesting the Simple Application...");
+ Console.WriteLine("Enter 'quit' to exit the testing loop.");
+ while (true)
+ {
+ Console.Write("Enter a number to square (or 'quit' to exit): ");
+ string input = Console.ReadLine();
+
+ if (input.ToLower() == "quit")
+ break;
+
+ if (int.TryParse(input, out int number))
+ {
+ int result = number * number;
+ Console.WriteLine("The square of " + number + " is " + result + ".");
+ }
+ else
+ {
+ Console.WriteLine("Invalid input. Please enter a valid number or 'quit'.");
+ }
+ }
+ Console.WriteLine("\nTesting complete. Press any key to exit.");
+ Console.ReadKey();
+ }
+}
+
+steps:-
+1.ASP.NET CORE WEB(.NET Framework)>web form
+2.Console Application(.NetFraMework)
